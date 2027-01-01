@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OEMBook — OEM Contact Directory</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='40' y2='40' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%231E3A5F'/%3E%3Cstop offset='100%25' stop-color='%232F5D8C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='36' height='36' rx='10' fill='url(%23g)'/%3E%3Crect x='8' y='8' width='24' height='24' rx='4' fill='none' stroke='white' stroke-opacity='0.28' stroke-width='1.5'/%3E%3Cline x1='13' y1='8.5' x2='13' y2='31.5' stroke='white' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Crect x='6.5' y='13' width='3' height='2.6' rx='1.3' fill='white' fill-opacity='0.88'/%3E%3Crect x='6.5' y='18.7' width='3' height='2.6' rx='1.3' fill='white' fill-opacity='0.88'/%3E%3Crect x='6.5' y='24.4' width='3' height='2.6' rx='1.3' fill='white' fill-opacity='0.88'/%3E%3Ccircle cx='22.5' cy='16.2' r='3.1' fill='white'/%3E%3Cpath d='M17.4 24.4C17.4 21.8 19.7 20.1 22.5 20.1C25.3 20.1 27.6 21.8 27.6 24.4' fill='none' stroke='white' stroke-width='2.3' stroke-linecap='round'/%3E%3Crect x='17.5' y='27' width='10' height='1.9' rx='0.95' fill='white' fill-opacity='0.7'/%3E%3C/svg%3E"
+    />
+    <meta name="description" content="OEMBook keeps all your OEM contact details — name, phone number, company, and products sold — searchable and organized in one place." />
+    <meta property="og:title" content="OEMBook — OEM Contact Directory" />
+    <meta property="og:description" content="OEMBook keeps all your OEM contact details — name, phone number, company, and products sold — searchable and organized in one place." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('oem_roster_theme') || 'auto';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = mode === 'dark' || (mode === 'auto' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F8F9FA] text-[#0F172A] dark:bg-[#0B1120] dark:text-[#F1F5F9] antialiased transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

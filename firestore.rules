@@ -1,0 +1,108 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable hardened primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Validation blueprint matching firebase-blueprint.json verbatim
+    function isValidOemContact(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'company',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'name',
+          'phone',
+          'company',
+          'position',
+          'product',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId == request.auth.uid
+        && (!('name' in data) || (data.name is string && data.name.size() <= 120))
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 40 && data.phone.matches('^[0-9+()\\-\\s.xX]*$')))
+        && data.company is string
+        && data.company.size() >= 1
+        && data.company.size() <= 140
+        && (!('position' in data) || (data.position is string && data.position.size() <= 120))
+        && (!('product' in data) || (data.product is string && data.product.size() <= 160))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isEditOemContactAction() {
+      return incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name',
+          'phone',
+          'company',
+          'position',
+          'product',
+          'notes',
+          'updatedAt'
+        ]);
+    }
+
+    // OEM Contacts: strictly owner-scoped to isolate contact phone numbers (PII)
+    match /oemContacts/{contactId} {
+      allow get: if isSignedIn()
+        && isValidId(contactId)
+        && existing().ownerId == request.auth.uid;
+
+      allow list: if isSignedIn()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerified()
+        && isValidId(contactId)
+        && isValidOemContact(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidOemContact(incoming())
+        && isValidId(contactId)
+        && existing().ownerId == request.auth.uid
+        && isEditOemContactAction();
+
+      allow delete: if isVerified()
+        && isValidId(contactId)
+        && existing().ownerId == request.auth.uid;
+    }
+  }
+}

@@ -1,0 +1,256 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #F8F9FA;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F1F5F9;
+  --color-border-hairline: #E2E8F0;
+  --color-ink-primary: #0F172A;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748B;
+  --color-accent: #1E3A5F;
+  --color-accent-hover: #162B47;
+  --color-accent-soft: #EEF2F7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F8F9FA;
+    color: #0F172A;
+    color-scheme: light;
+  }
+
+  html.dark {
+    background-color: #0B1120;
+    color: #F1F5F9;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural grid backdrop with ambient sheen */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(30, 58, 95, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 58, 95, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark .bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.ambient-aura {
+  position: relative;
+  overflow: hidden;
+}
+
+.ambient-aura::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at 20% 25%, rgba(30, 58, 95, 0.07), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(59, 130, 246, 0.06), transparent 45%);
+  animation: auraDrift 18s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark .ambient-aura::before {
+  background: radial-gradient(circle at 20% 25%, rgba(59, 130, 246, 0.14), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(14, 165, 233, 0.1), transparent 45%);
+}
+
+.ambient-aura > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Compositor-only motion primitives */
+@keyframes auraDrift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.04);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.996);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(28px);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes progressSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-view-in {
+  animation: viewEnter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pop-in {
+  transform-origin: top center;
+  animation: popIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-row-in {
+  animation: rowIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms ease-out both;
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bar-grow {
+  transform-origin: left center;
+  animation: barGrow 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-logo-float {
+  animation: logoFloat 3.4s ease-in-out infinite;
+}
+
+.animate-progress-slide {
+  animation: progressSlide 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Interactive brand emblem hover response */
+.brand-mark-node,
+.brand-mark-arc,
+.brand-mark-line {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+}
+
+.group:hover .brand-mark-node,
+button:hover .brand-mark-node {
+  transform: translateY(-0.8px) scale(1.08);
+}
+
+.group:hover .brand-mark-arc,
+button:hover .brand-mark-arc {
+  transform: translateY(0.5px);
+}
+
+.group:hover .brand-mark-line,
+button:hover .brand-mark-line {
+  transform: scaleX(1.12);
+  opacity: 0.95;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

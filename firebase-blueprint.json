@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "OemContact": {
+      "title": "OEM Contact",
+      "description": "A single OEM contact record owned by an authenticated user, containing name, phone number, company name, product sold, and optional notes.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user who owns this contact record.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the OEM contact (may be blank if pending).",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number for reaching the OEM contact (may be blank if pending).",
+          "minLength": 0,
+          "maxLength": 40,
+          "pattern": "^[0-9+()\\-\\s.xX]*$"
+        },
+        "company": {
+          "type": "string",
+          "description": "OEM company or organization name.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "position": {
+          "type": "string",
+          "description": "Legacy optional job title or position field.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "product": {
+          "type": "string",
+          "description": "Products or product lines the OEM sells.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes such as product line, region, or preferred hours.",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned timestamp when the contact was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned timestamp when the contact was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "company",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/oemContacts/{contactId}": {
+      "schema": {
+        "$ref": "#/entities/OemContact"
+      },
+      "description": "User-scoped OEM contact directory records containing names, phone numbers, companies, positions, and optional notes."
+    }
+  }
+}
